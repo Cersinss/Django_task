@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Вход — Магазин обуви{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h1 style="margin-top: 0;">Вход в систему</h1>
+    <form method="post" action="{% url 'shop:login' %}">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="id_email">Логин:</label>
+            {{ form.email }}
+            {% if form.email.errors %}<span class="form-errors">{{ form.email.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-row">
+            <label for="id_password">Пароль:</label>
+            {{ form.password }}
+            {% if form.password.errors %}<span class="form-errors">{{ form.password.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-row">
+            <button type="submit" class="btn btn-primary">Войти</button>
+            <a href="{% url 'shop:product_list' %}" class="btn btn-secondary">Войти как гость</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

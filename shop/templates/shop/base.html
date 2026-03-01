@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Магазин обуви{% endblock %}</title>
+    <link rel="icon" href="{% static 'Icon.ico' %}" type="image/x-icon">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 12px; background: #f5f5f5; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #333; color: #fff; margin: -12px -12px 12px -12px; }
+        .header a { color: #fff; text-decoration: none; margin-left: 12px; }
+        .header a:hover { text-decoration: underline; }
+        .logo { height: 40px; }
+        .messages { list-style: none; padding: 0; margin: 0 0 12px 0; }
+        .messages li { padding: 10px; margin-bottom: 6px; border-radius: 4px; }
+        .messages .error { background: #f8d7da; color: #721c24; }
+        .messages .success { background: #d4edda; color: #155724; }
+        .messages .info { background: #d1ecf1; color: #0c5460; }
+        .messages .warning { background: #fff3cd; color: #856404; }
+        .back { display: inline-block; margin-bottom: 12px; }
+        table { border-collapse: collapse; width: 100%; background: #fff; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #eee; }
+        tr.discount-high { background: #2E8B57; color: #fff; }
+        tr.discount-high a { color: #fff; }
+        tr.out-of-stock { background: #87CEEB; }
+        .price-old { text-decoration: line-through; color: red; }
+        .price-final { color: black; }
+        .btn { display: inline-block; padding: 8px 14px; margin: 2px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .btn-primary { background: #007bff; color: #fff; }
+        .btn-danger { background: #dc3545; color: #fff; }
+        .btn-secondary { background: #6c757d; color: #fff; }
+        .product-img { width: 80px; height: 60px; object-fit: cover; }
+        .filter-bar { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .filter-bar input, .filter-bar select { padding: 6px 8px; }
+        label { display: inline-block; min-width: 140px; margin-bottom: 4px; }
+        .form-row { margin-bottom: 10px; }
+        .form-row input[type="text"], .form-row input[type="number"], .form-row select, .form-row textarea { width: 100%; max-width: 400px; }
+        .form-errors { color: #721c24; margin-bottom: 8px; }
+        .current-photo { max-width: 300px; max-height: 200px; margin: 8px 0; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div>
+            <img class="logo" src="{% static 'Icon.png' %}" alt="Логотип" onerror="this.style.display='none'">
+            <a href="{% url 'shop:product_list' %}">Товары</a>
+            {% if user.is_authenticated %}
+                {% if user.role == 'manager' or user.role == 'admin' %}
+                <a href="{% url 'shop:order_list' %}">Заказы</a>
+                {% endif %}
+                {% if user.role == 'admin' %}
+                <a href="{% url 'shop:product_add' %}">Добавить товар</a>
+                {% endif %}
+            {% endif %}
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+            <span>{{ user.full_name }}</span>
+            <a href="{% url 'shop:logout' %}">Выход</a>
+            {% endif %}
+        </div>
+    </header>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ER-диаграмма</title>
+<style>
+table { border-collapse: collapse; margin: 20px; display: inline-block; vertical-align: top; }
+th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; }
+th { background: #ddd; }
+.attr { font-size: 12px; }
+.fk { color: #00a; }
+</style>
+</head><body>
+<h1>ER-диаграмма БД (Магазин обуви)</h1>
+<table><tr><th>User</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">email</td></tr><tr><td class="attr">full_name</td></tr><tr><td class="attr">role</td></tr><tr><td class="attr">password</td></tr><tr><td class="attr">...</td></tr></table>
+<table><tr><th>Category</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">name</td></tr></table>
+<table><tr><th>Manufacturer</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">name</td></tr></table>
+<table><tr><th>Supplier</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">name</td></tr></table>
+<table><tr><th>Product</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">article</td></tr><tr><td class="attr">name</td></tr><tr><td class="attr">category_id</td></tr><tr><td class="attr">manufacturer_id</td></tr><tr><td class="attr">supplier_id</td></tr><tr><td class="attr">price</td></tr><tr><td class="attr">unit</td></tr><tr><td class="attr">quantity</td></tr><tr><td class="attr">discount</td></tr><tr><td class="attr">photo</td></tr></table>
+<table><tr><th>PickupPoint</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">address</td></tr></table>
+<table><tr><th>Order</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">number</td></tr><tr><td class="attr">order_date</td></tr><tr><td class="attr">delivery_date</td></tr><tr><td class="attr">pickup_point_id</td></tr><tr><td class="attr">user_id</td></tr><tr><td class="attr">client_name</td></tr><tr><td class="attr">code</td></tr><tr><td class="attr">status</td></tr></table>
+<table><tr><th>OrderItem</th></tr><tr><td class="attr">id</td></tr><tr><td class="attr">order_id</td></tr><tr><td class="attr">product_id</td></tr><tr><td class="attr">quantity</td></tr></table>
+<p><strong>Связи (внешние ключи):</strong></p><ul><li>shop_product.category_id → shop_category.id</li><li>shop_product.manufacturer_id → shop_manufacturer.id</li><li>shop_product.supplier_id → shop_supplier.id</li><li>shop_order.pickup_point_id → shop_pickuppoint.id</li><li>shop_order.user_id → shop_user.id</li><li>shop_orderitem.order_id → shop_order.id</li><li>shop_orderitem.product_id → shop_product.id</li></ul></body></html>

@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+{% block title %}Заказы — Магазин обуви{% endblock %}
+{% block content %}
+<a href="{% url 'shop:product_list' %}" class="back">← Назад к списку товаров</a>
+<h1>Заказы</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Дата заказа</th>
+            <th>Дата доставки</th>
+            <th>Пункт выдачи</th>
+            <th>Клиент</th>
+            <th>Код</th>
+            <th>Статус</th>
+            <th>Позиции</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.number }}</td>
+            <td>{{ order.order_date|date:"d.m.Y" }}</td>
+            <td>{{ order.delivery_date|date:"d.m.Y" }}</td>
+            <td>{{ order.pickup_point.address }}</td>
+            <td>{{ order.client_name|default:order.user.full_name }}</td>
+            <td>{{ order.code }}</td>
+            <td>{{ order.status }}</td>
+            <td>
+                {% for item in order.items.all %}
+                {{ item.product.name }} × {{ item.quantity }}{% if not forloop.last %}; {% endif %}
+                {% endfor %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">Нет заказов.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
